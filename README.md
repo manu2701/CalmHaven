@@ -1,41 +1,227 @@
-# PTSD Support Website
+# CalmHaven - PTSD Support Platform
 
 ## Overview
-This website is designed to provide support and resources for individuals experiencing Post-Traumatic Stress Disorder (PTSD). It includes a primary feature: a **Chatbot** that helps users understand what they are going through, offering personalized guidance and support. The website also contains educational content, success stories, doctor directories, and a set of resources aimed at promoting mental well-being and recovery.
+CalmHaven is a comprehensive PTSD support platform designed to provide immediate assistance, resources, and guidance for individuals experiencing Post-Traumatic Stress Disorder (PTSD). The platform features an AI-powered chatbot using Google's Gemini API, educational content, success stories, and interactive tools to support mental health recovery.
 
-## Features
+## 🚀 Features
 
-### 1. **Chatbot Assistance**
-   - The **Chatbot** is the central feature of the website. It allows users to communicate and receive instant feedback on their mental health concerns.
-   - It helps users understand their feelings and symptoms and provides coping mechanisms and strategies.
-   - The chatbot also guides users towards professional help and resources, such as doctors and therapy centers.
+### 🤖 AI-Powered Chatbot
+- **Trauma-Informed Responses**: Specialized AI trained for PTSD and trauma support
+- **Crisis Detection**: Automatic detection of crisis situations with immediate resource provision
+- **Rate Limiting**: Built-in protection against API abuse
+- **Real-time Support**: Instant responses to user concerns and questions
 
-### 2. **Success Stories**
-   - The website includes a section for **success stories**, where individuals who have recovered from PTSD share their experiences.
-   - These stories are meant to inspire hope, encourage healing, and help users connect with others going through similar experiences.
+### 📚 Educational Resources
+- **PTSD Information**: Comprehensive guides on understanding PTSD
+- **Coping Strategies**: Practical techniques for managing symptoms
+- **Professional Directory**: Access to mental health professionals
+- **Success Stories**: Inspirational recovery journeys
 
-### 3. **Doctor Directory**
-   - Users can find information on **PTSD specialists** and mental health professionals, helping them find support and treatment.
-   - The directory includes doctors' names, specializations, contact details, and links to their profiles.
+### 📋 Interactive Tools
+- **To-Do Lists**: Personalized activity tracking for recovery
+- **Progress Monitoring**: Track mental health improvements
+- **Survey System**: Assessment tools for symptom tracking
 
-### 4. **Educational Resources**
-   - A variety of resources, including **articles**, **videos**, and **research papers**, help users better understand PTSD, its symptoms, and treatment options.
-   - The website features a section on **PTSD self-care tips** with guidance on diet, exercise, and mental health practices.
+### 🔐 User Management
+- **Secure Authentication**: JWT-based user authentication
+- **Profile Management**: Personalized user experiences
+- **Data Privacy**: Secure handling of sensitive information
 
-### 5. **Interactive To-Do List**
-   - The website includes a **To-Do List** feature for users to track activities and exercises that help them cope with PTSD, such as mindfulness, breathing exercises, and physical activities.
-   - This list helps users stay on track with their recovery journey.
+## 🛠️ Technology Stack
 
-### 6. **Mental Health Monitoring**
-   - **AI Integration**: The website includes AI tools that assess user conversations and interactions with the Chatbot to detect potential signs of PTSD.
-   - Based on the interactions, the AI provides personalized suggestions to help the user manage their mental health.
+### Backend
+- **Node.js & Express.js**: Robust server framework
+- **MongoDB**: NoSQL database for user data and content
+- **Google Gemini AI**: Advanced AI for trauma-informed responses
+- **JWT**: Secure authentication
+- **Helmet**: Security middleware
+- **Rate Limiting**: API protection
+- **Compression**: Performance optimization
 
-### 7. **Calendar**
-   - The website has a **calendar feature** that notifies users of upcoming tasks, therapy sessions, or deadlines related to their treatment or personal development.
+### Frontend
+- **React.js**: Modern UI framework
+- **React Router**: Client-side routing
+- **CSS3**: Responsive design
+- **Fetch API**: HTTP client
 
-## Technologies Used
+## 📁 Project Structure
 
-- **Frontend**: HTML, CSS, JavaScript (React)
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB
-- **AI Tools**: Natural Language Processing (NLP) for Chatbot
+```
+CalmHaven/
+├── Backend/
+│   ├── config/
+│   │   ├── index.js          # Centralized configuration
+│   │   └── database.js       # Database connection management
+│   ├── services/
+│   │   └── chatService.js    # AI chat service
+│   ├── Controllers/
+│   │   ├── chatController.js # Chat endpoint controller
+│   │   ├── authController.js # Authentication controller
+│   │   └── todoController.js # Todo management
+│   ├── Models/
+│   │   ├── User.js          # User data model
+│   │   ├── Todo.js          # Todo data model
+│   │   └── Survey.js        # Survey data model
+│   ├── Routes/
+│   │   └── routes.js        # API route definitions
+│   ├── Middleware/
+│   │   └── authMiddleware.js # JWT authentication
+│   └── server.js            # Main server file
+├── Frontend/
+│   ├── src/
+│   │   ├── components/      # React components
+│   │   ├── services/
+│   │   │   └── api.js       # API service layer
+│   │   └── assets/          # Static assets
+│   └── public/              # Public files
+└── README.md
+```
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js (v18 or higher)
+- MongoDB (local or cloud)
+- Google Gemini API key
+
+### Backend Setup
+```bash
+cd Backend
+npm install
+```
+
+Create a `.env` file in the Backend directory:
+```env
+PORT=8080
+MONGODB_URL=mongodb://localhost:27017/calmhaven
+GEMINI_API_KEY=your_gemini_api_key_here
+JWT_SECRET=your_jwt_secret_here
+NODE_ENV=development
+```
+
+Start the backend:
+```bash
+npm start
+```
+
+### Frontend Setup
+```bash
+cd Frontend
+npm install
+```
+
+Start the frontend:
+```bash
+npm start
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+
+#### Backend (.env)
+- `PORT`: Server port (default: 8080)
+- `MONGODB_URL`: MongoDB connection string
+- `GEMINI_API_KEY`: Google Gemini API key
+- `JWT_SECRET`: JWT signing secret
+- `NODE_ENV`: Environment (development/production)
+- `CORS_ORIGIN`: Allowed CORS origins
+- `RATE_LIMIT_WINDOW_MS`: Rate limiting window
+- `RATE_LIMIT_MAX_REQUESTS`: Max requests per window
+- `CHAT_MAX_MESSAGE_LENGTH`: Maximum chat message length
+- `CHAT_RATE_LIMIT_PER_MINUTE`: Chat requests per minute
+
+#### Frontend (.env)
+- `REACT_APP_API_URL`: Backend API URL
+
+## 🔒 Security Features
+
+- **Helmet.js**: Security headers
+- **CORS**: Cross-origin resource sharing
+- **Rate Limiting**: API abuse protection
+- **JWT Authentication**: Secure user sessions
+- **Input Validation**: XSS and injection protection
+- **Error Handling**: Secure error responses
+
+## 🤖 AI Chatbot Features
+
+### Trauma-Informed Design
+- **Safety First**: Emphasis on user safety and trust
+- **Crisis Detection**: Automatic identification of crisis situations
+- **Professional Boundaries**: Clear distinction between support and therapy
+- **Cultural Sensitivity**: Inclusive and respectful responses
+
+### Technical Features
+- **Rate Limiting**: Prevents API abuse
+- **Error Handling**: Graceful failure management
+- **Response Cleaning**: Removes AI artifacts
+- **Crisis Resources**: Automatic crisis hotline provision
+
+## 📊 API Endpoints
+
+### Chat
+- `POST /api/chat` - Send message to AI chatbot
+
+### Authentication
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+
+### Todos
+- `POST /api/todos/generate` - Generate weekly todos
+- `GET /api/todos` - Get user todos
+- `PATCH /api/todos/:id` - Update todo
+
+### Health
+- `GET /health` - Server health check
+
+## 🧪 Testing
+
+### Backend Testing
+```bash
+cd Backend
+npm test
+```
+
+### Frontend Testing
+```bash
+cd Frontend
+npm test
+```
+
+## 🚀 Deployment
+
+### Backend Deployment
+1. Set environment variables
+2. Install dependencies: `npm install`
+3. Start server: `npm start`
+
+### Frontend Deployment
+1. Build: `npm run build`
+2. Deploy build folder to web server
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🆘 Crisis Support
+
+If you or someone you know is in crisis:
+- **National Crisis Hotline**: 988
+- **Crisis Text Line**: Text HOME to 741741
+- **Emergency Services**: 911
+
+## 📞 Support
+
+For technical support or questions about the platform, please contact the development team.
+
+---
+
+**Note**: This platform is designed to provide support and resources, not professional medical treatment. Always consult with qualified mental health professionals for diagnosis and treatment.

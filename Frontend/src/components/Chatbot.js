@@ -1,118 +1,152 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import apiService from '../services/api';
 import './Chatbot.css';
-import chatbot_icon from '../assets/icons/chatbot.png';
 
-const API_BASE_URL = 'http://localhost:8080/api';
+const INITIAL_MESSAGE = {
+    text: "Hi, I'm here to support you with PTSD, trauma, and related concerns. You can talk to me about:\n\n" +
+          "• Coping with symptoms and triggers\n" +
+          "• Managing anxiety and flashbacks\n" +
+          "• Finding support resources\n" +
+          "• Understanding PTSD and trauma\n" +
+          "• Dealing with difficult emotions\n\n" +
+          "How can I help you today?",
+    sender: 'bot'
+};
 
-const Chatbot = () => {
-    const [isChatOpen, setIsChatOpen] = useState(false);
-    const [messages, setMessages] = useState([]);
+const CRISIS_MESSAGE = "I'm having trouble connecting right now. If you need immediate support, please call 988.";
+
+function Chatbot() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [messages, setMessages] = useState([INITIAL_MESSAGE]);
     const [inputMessage, setInputMessage] = useState('');
+    const [isTyping, setIsTyping] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [isRateLimited, setIsRateLimited] = useState(false);
+    const [error, setError] = useState(null);
     const messagesEndRef = useRef(null);
-    const sessionId = useRef(Date.now().toString());
+    const inputRef = useRef(null);
 
-    const scrollToBottom = () => {
+    const scrollToBottom = useCallback(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    };
+    }, []);
 
     useEffect(() => {
         scrollToBottom();
-    }, [messages]);
+    }, [messages, scrollToBottom]);
 
-    const toggleChat = () => {
-        setIsChatOpen(!isChatOpen);
-        if (!isChatOpen && messages.length === 0) {
-            setMessages([{
-                type: 'bot',
-                content: "Welcome to CalmHaven! I'm here to support you on your journey. How can I assist you today?"
-            }]);
+    // Focus input when chat opens
+    useEffect(() => {
+        if (isOpen && inputRef.current) {
+            inputRef.current.focus();
         }
-    };
+    }, [isOpen]);
 
-    const handleInputChange = (e) => {
+    const toggleChat = useCallback(() => {
+        setIsOpen(prev => !prev);
+        setError(null);
+    }, []);
+
+    const handleInputChange = useCallback((e) => {
         setInputMessage(e.target.value);
-    };
+        setError(null);
+    }, []);
 
-    const handleSubmit = async (e) => {
+    const addMessage = useCallback((message) => {
+        setMessages(prev => [...prev, message]);
+    }, []);
+
+    const getErrorMessage = useCallback((error) => {
+        if (error.message.includes('Rate limit') || error.message.includes('quota')) {
+            return "I'm currently experiencing high demand. Please try again in a few moments. If you need immediate support, please contact the Crisis Hotline at 988.";
+        }
+        if (error.message.includes('Network error') || error.message.includes('fetch')) {
+            return "Connection error. Please check your internet connection and try again.";
+        }
+        if (error.message.includes('Server error') || error.message.includes('500')) {
+            return "Server is temporarily unavailable. Please try again in a moment.";
+        }
+        return error.message || CRISIS_MESSAGE;
+    }, []);
+
+    const handleSubmit = useCallback(async (e) => {
         e.preventDefault();
-        if (!inputMessage.trim() || isRateLimited) return;
+        if (!inputMessage.trim() || isLoading) return;
 
-        const userMessage = inputMessage.trim();
+        const userMessage = { text: inputMessage.trim(), sender: 'user' };
+        addMessage(userMessage);
         setInputMessage('');
-        
-        // Add user message to chat
-        setMessages(prev => [...prev, { type: 'user', content: userMessage }]);
+        setIsTyping(true);
         setIsLoading(true);
+        setError(null);
 
         try {
-            const response = await fetch(`${API_BASE_URL}/chat`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    message: userMessage,
-                    sessionId: sessionId.current
-                }),
-            });
+            const data = await apiService.sendChatMessage(userMessage.text);
 
-            const data = await response.json();
-            
-            if (response.ok) {
-                setMessages(prev => [...prev, { type: 'bot', content: data.response }]);
-            } else if (response.status === 429) {
-                // Rate limit hit
-                setIsRateLimited(true);
-                const retryAfter = data.retryAfter || 60; // Default to 60 seconds
-                
-                setMessages(prev => [...prev, {
-                    type: 'bot',
-                    content: data.error || "Rate limit exceeded. Please wait a moment before sending another message."
-                }]);
+            // Add bot response after a small delay to simulate typing
+            setTimeout(() => {
+                addMessage({ 
+                    text: data.response, 
+                    sender: 'bot' 
+                });
+                setIsTyping(false);
+                setIsLoading(false);
+            }, 500);
 
-                // Reset rate limit after the specified time
-                setTimeout(() => {
-                    setIsRateLimited(false);
-                }, retryAfter * 1000);
-            } else {
-                throw new Error(data.error || 'Failed to get response');
-            }
         } catch (error) {
             console.error('Chat error:', error);
-            setMessages(prev => [...prev, {
-                type: 'bot',
-                content: "I apologize, but I'm having trouble responding right now. Please try again later."
-            }]);
-        } finally {
-            setIsLoading(false);
+            setTimeout(() => {
+                const errorMessage = getErrorMessage(error);
+                addMessage({ 
+                    text: errorMessage, 
+                    sender: 'bot',
+                    isError: true
+                });
+                setIsTyping(false);
+                setIsLoading(false);
+                setError(errorMessage);
+            }, 500);
         }
-    };
+    }, [inputMessage, isLoading, addMessage, getErrorMessage]);
+
+    const handleKeyPress = useCallback((e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleSubmit(e);
+        }
+    }, [handleSubmit]);
+
+    const isSubmitDisabled = !inputMessage.trim() || isLoading;
 
     return (
-        <div>
-            <div className="chat-popup">
-                <button className="chat-button" onClick={toggleChat}>
-                    <img src={chatbot_icon} alt="chatbot icon" className="chat-bot-icon" />
-                </button>
-            </div>
-
-            {isChatOpen && (
+        <div className="chatbot-container">
+            <button 
+                className="chat-toggle" 
+                onClick={toggleChat}
+                aria-label={isOpen ? 'Close chat' : 'Open chat'}
+            >
+                {isOpen ? '✕' : '💭 Chat Support'}
+            </button>
+            
+            {isOpen && (
                 <div className="chat-window">
                     <div className="chat-header">
-                        Chat with CalmHaven Assistant
-                        <button className="close-button" onClick={toggleChat}>✖</button>
+                        <h3>CalmHaven Support</h3>
+                        <p className="chat-subtitle">PTSD & Trauma Support</p>
                     </div>
-                    <div className="chat-body">
-                        {messages.map((message, index) => (
-                            <div key={index} className={`message ${message.type}`}>
-                                <div className="message-content">{message.content}</div>
+                    
+                    <div className="messages-container">
+                        {messages.map((msg, index) => (
+                            <div 
+                                key={index} 
+                                className={`message ${msg.sender} ${msg.isError ? 'error' : ''}`}
+                            >
+                                {msg.text.split('\n').map((line, i) => (
+                                    <p key={i}>{line}</p>
+                                ))}
                             </div>
                         ))}
-                        {isLoading && (
-                            <div className="message bot">
-                                <div className="message-content typing-indicator">
+                        {isTyping && (
+                            <div className="message bot typing">
+                                <div className="typing-indicator">
                                     <span></span>
                                     <span></span>
                                     <span></span>
@@ -121,26 +155,42 @@ const Chatbot = () => {
                         )}
                         <div ref={messagesEndRef} />
                     </div>
-                    <form className="chat-input" onSubmit={handleSubmit}>
-                        <input
-                            type="text"
+                    
+                    {error && (
+                        <div className="chat-error">
+                            <p>⚠️ {error}</p>
+                        </div>
+                    )}
+                    
+                    <form onSubmit={handleSubmit} className="chat-input-container">
+                        <textarea
+                            ref={inputRef}
                             value={inputMessage}
                             onChange={handleInputChange}
-                            placeholder={isRateLimited ? "Please wait before sending another message..." : "Type your message..."}
-                            disabled={isLoading || isRateLimited}
+                            onKeyPress={handleKeyPress}
+                            placeholder="Type your message here..."
+                            rows="1"
+                            disabled={isLoading}
+                            maxLength={1000}
                         />
                         <button 
                             type="submit" 
-                            disabled={isLoading || isRateLimited || !inputMessage.trim()}
-                            title={isRateLimited ? "Please wait before sending another message" : ""}
+                            disabled={isSubmitDisabled}
+                            aria-label="Send message"
                         >
-                            Send
+                            {isLoading ? 'Sending...' : 'Send'}
                         </button>
                     </form>
+
+                    <div className="chat-footer">
+                        <p>For immediate crisis support:</p>
+                        <p className="crisis-number">Call 988</p>
+                        <p>Available 24/7</p>
+                    </div>
                 </div>
             )}
         </div>
     );
-};
+}
 
 export default Chatbot;

@@ -24,7 +24,7 @@ const connectDB = async () => {
         
     } catch (error) {
         console.error(`MongoDB Connection Error: ${error.message}`);
-        process.exit(1);
+        throw error; // Don't exit process, let caller handle
     }
 };
 

@@ -8,7 +8,7 @@ const PORT = 8080;
 const JWT_SECRET_KEY = 'your-secret-key-123';
 
 // Gemini API Configuration - Use environment variable
-const GEMINI_API_KEY = 'AIzaSyAfJNEv2bB5r0cKbnION3nPlqu65ka_pWA';
+const GEMINI_API_KEY = 'AIzaSyBF8I2Kh2lGZ5eb8poS2Ei6qgo-8kU-SAY';
 
 // MongoDB Connection
 const connectDB = async () => {

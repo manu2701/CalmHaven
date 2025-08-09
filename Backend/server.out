@@ -1,0 +1,84 @@
+Attempting to connect to MongoDB at: mongodb://localhost:27017/calmhaven
+🚀 Server is running on port 8080
+📊 Environment: undefined
+🔗 Health check: http://localhost:8080/health
+Available collections: [ 'users', 'todos', 'surveys' ]
+MongoDB Connected: localhost
+Database indexes created successfully
+Database connected (async)
+2025-08-09T08:05:47.438Z - GET /health
+2025-08-09T08:06:41.612Z - POST /api/chat
+Received chat request: { message: 'hi' }
+2025-08-09T08:06:41.833Z - POST /api/chat
+Received chat request: { message: 'hi' }
+Chat service error: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-1.5-pro"}},{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-1.5-pro"}},{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count","quotaId":"GenerateContentInputTokensPerModelPerMinute-FreeTier","quotaDimensions":{"location":"global","model":"gemini-1.5-pro"}}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"16s"}]
+    at handleResponseNotOk (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:414:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async makeRequest (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:387:9)
+    at async generateContent (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:832:22)
+    at async ChatService.processMessage (/Users/manu/Desktop/CalmHaven/Backend/services/chatService.js:335:28)
+    at async chat (/Users/manu/Desktop/CalmHaven/Backend/Controllers/chatController.js:15:28) {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [
+    {
+      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
+      violations: [Array]
+    },
+    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
+    {
+      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
+      retryDelay: '16s'
+    }
+  ]
+}
+Using fallback response due to rate limiting
+Generated response length: 301
+Chat service error: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count","quotaId":"GenerateContentInputTokensPerModelPerMinute-FreeTier","quotaDimensions":{"location":"global","model":"gemini-1.5-pro"}},{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-1.5-pro"}},{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"model":"gemini-1.5-pro","location":"global"}}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"16s"}]
+    at handleResponseNotOk (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:414:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async makeRequest (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:387:9)
+    at async generateContent (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:832:22)
+    at async ChatService.processMessage (/Users/manu/Desktop/CalmHaven/Backend/services/chatService.js:335:28)
+    at async chat (/Users/manu/Desktop/CalmHaven/Backend/Controllers/chatController.js:15:28) {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [
+    {
+      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
+      violations: [Array]
+    },
+    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
+    {
+      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
+      retryDelay: '16s'
+    }
+  ]
+}
+Using fallback response due to rate limiting
+Generated response length: 301
+2025-08-09T08:06:58.680Z - POST /api/chat
+Received chat request: { message: 'exercises to follow' }
+Chat service error: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [{"@type":"type.googleapis.com/google.rpc.QuotaFailure","violations":[{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count","quotaId":"GenerateContentInputTokensPerModelPerMinute-FreeTier","quotaDimensions":{"location":"global","model":"gemini-1.5-pro"}},{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerMinutePerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-1.5-pro"}},{"quotaMetric":"generativelanguage.googleapis.com/generate_content_free_tier_requests","quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier","quotaDimensions":{"location":"global","model":"gemini-1.5-pro"}}]},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Learn more about Gemini API quotas","url":"https://ai.google.dev/gemini-api/docs/rate-limits"}]},{"@type":"type.googleapis.com/google.rpc.RetryInfo","retryDelay":"59s"}]
+    at handleResponseNotOk (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:414:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async makeRequest (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:387:9)
+    at async generateContent (/Users/manu/Desktop/CalmHaven/Backend/node_modules/@google/generative-ai/dist/index.js:832:22)
+    at async ChatService.processMessage (/Users/manu/Desktop/CalmHaven/Backend/services/chatService.js:335:28)
+    at async chat (/Users/manu/Desktop/CalmHaven/Backend/Controllers/chatController.js:15:28) {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: [
+    {
+      '@type': 'type.googleapis.com/google.rpc.QuotaFailure',
+      violations: [Array]
+    },
+    { '@type': 'type.googleapis.com/google.rpc.Help', links: [Array] },
+    {
+      '@type': 'type.googleapis.com/google.rpc.RetryInfo',
+      retryDelay: '59s'
+    }
+  ]
+}
+Using fallback response due to rate limiting
+Generated response length: 551
